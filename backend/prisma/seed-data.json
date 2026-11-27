@@ -1,0 +1,87 @@
+{
+  "settings": {
+    "id": "main",
+    "fullName": "Alemneh Enawgaw",
+    "headline": "Information Technology Student · Aspiring Network Engineer",
+    "location": "Bahir Dar, Ethiopia",
+    "bio": "Motivated and detail-oriented Information Technology student at Bahir Dar University with a strong interest in computer networking and system administration. Building practical experience in networking fundamentals, frontend development, and core IT systems.",
+    "email": "alemnehenawgaw912@gmail.com",
+    "phone": "+251964700538",
+    "githubUrl": "https://github.com/Ethio-Spider",
+    "linkedinUrl": "https://www.linkedin.com/in/alemneh-e-051152388",
+    "languages": ["Amharic", "English"],
+    "interests": ["Cybersecurity", "Networking Technologies"],
+    "resumePath": "/Alemneh_Enawgaw_FlowCV_Resume_2026-05-06.pdf",
+    "coursework": [
+      "Global Chapters - Ethiopia - Data Fundamentals · Ethio-Coder (Udacity) · 2026-03",
+      "Frontend Development",
+      "Computer Networking",
+      "Operating Systems",
+      "Database Systems"
+    ]
+  },
+  "education": [
+    {
+      "id": "bahir-dar-university",
+      "institution": "Bahir Dar University",
+      "degree": "Bachelor of Science in Information Technology",
+      "location": "Bahir Dar, Ethiopia",
+      "startDate": "04/2024",
+      "endDate": "2026",
+      "status": "In progress",
+      "description": "Information Technology studies with a focus on networking, programming, web development, and system administration."
+    }
+  ],
+  "skills": [
+    { "id": "tcp-ip", "name": "TCP/IP & Subnetting", "category": "Networking", "displayOrder": 1 },
+    { "id": "network-troubleshooting", "name": "Network Troubleshooting", "category": "Networking", "displayOrder": 2 },
+    { "id": "cisco-packet-tracer", "name": "Cisco Packet Tracer", "category": "Networking", "displayOrder": 3 },
+    { "id": "routing-switching", "name": "Routing & Switching Fundamentals", "category": "Networking", "displayOrder": 4 },
+    { "id": "html5", "name": "HTML5", "category": "Frontend", "displayOrder": 1 },
+    { "id": "css3", "name": "CSS3", "category": "Frontend", "displayOrder": 2 },
+    { "id": "javascript", "name": "JavaScript", "category": "Frontend", "displayOrder": 3 },
+    { "id": "frontend-development", "name": "Frontend Development", "category": "Frontend", "displayOrder": 4 },
+    { "id": "system-administration", "name": "System Administration Fundamentals", "category": "IT foundations", "displayOrder": 1 },
+    { "id": "operating-systems", "name": "Operating Systems", "category": "IT foundations", "displayOrder": 2 },
+    { "id": "database-systems", "name": "Database Systems", "category": "IT foundations", "displayOrder": 3 }
+  ],
+  "certifications": [
+    { "id": "data-fundamental", "name": "Data Fundamental", "issuer": "", "issuedAt": null, "credentialUrl": null }
+  ],
+  "courses": [
+    "Global Chapters - Ethiopia - Data Fundamentals · Ethio-Coder (Udacity) · 2026-03",
+    "Frontend Development",
+    "Computer Networking",
+    "Operating Systems",
+    "Database Systems"
+  ],
+  "experience": [],
+  "projects": [
+    {
+      "id": "learnflow",
+      "title": "LearnFlow — E-Learning Platform",
+      "summary": "A multi-role e-learning platform with course management, assignments, instructor grading, and a companion Flutter app.",
+      "description": "The repository documents a platform built around PHP and PostgreSQL, with a React + TypeScript web frontend and Flutter mobile app. The repository is private, so source access is limited to authorized GitHub users.",
+      "techStack": ["PHP", "PostgreSQL", "React", "TypeScript", "Flutter"],
+      "projectUrl": null,
+      "repositoryUrl": "https://github.com/Ethio-Spider/E-learning-Project-Management-System-",
+      "repositoryPrivate": true,
+      "imagePath": null,
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "java-networking",
+      "title": "Java Client–Server Networking",
+      "summary": "A Java socket client/server exercise that transfers a serialized student record over a TCP connection.",
+      "description": "The client collects a student ID, name, department, and CGPA, then sends a Student object to a server listening on port 5000. The repository is private.",
+      "techStack": ["Java", "TCP Sockets", "Object Serialization"],
+      "projectUrl": null,
+      "repositoryUrl": "https://github.com/Ethio-Spider/JavaNetworking",
+      "repositoryPrivate": true,
+      "imagePath": null,
+      "featured": false,
+      "displayOrder": 2
+    }
+  ]
+}

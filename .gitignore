@@ -4,8 +4,6 @@ build/
 
 # Dependencies
 node_modules/
-package-lock.json
-yarn.lock
 
 # IDE
 .vscode/
@@ -26,7 +24,13 @@ npm-debug.log*
 # Environment
 .env
 .env.local
+.env.*
+!.env.example
 
 # Cache
 .cache/
 .eslintcache
+
+# Local uploads
+backend/uploads/
+backend/src/generated/prisma/

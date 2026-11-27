@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Project {
+  id               String   @id @default(cuid())
+  title            String
+  summary          String
+  description      String
+  techStack        String[]
+  projectUrl       String?
+  repositoryUrl    String?
+  repositoryPrivate Boolean @default(false)
+  imagePath        String?
+  featured         Boolean  @default(false)
+  displayOrder     Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([displayOrder])
+}
+
+model Skill {
+  id           String   @id @default(cuid())
+  name         String
+  category     String
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([category, displayOrder])
+}
+
+model Education {
+  id          String   @id @default(cuid())
+  institution String
+  degree      String
+  location    String
+  startDate   String
+  endDate     String?
+  status      String
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([startDate])
+}
+
+model Experience {
+  id          String   @id @default(cuid())
+  company     String
+  role        String
+  location    String
+  startDate   String
+  endDate     String?
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([startDate])
+}
+
+model Certification {
+  id            String   @id @default(cuid())
+  name          String
+  issuer        String
+  issuedAt      String?
+  credentialUrl String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model PortfolioSettings {
+  id          String   @id @default("main")
+  fullName    String
+  headline    String
+  location    String
+  bio         String
+  email       String
+  phone       String
+  githubUrl   String
+  linkedinUrl String
+  languages   String[] @default([])
+  interests   String[] @default([])
+  resumePath  String?
+  coursework  String[] @default([])
+  updatedAt   DateTime @updatedAt
+}

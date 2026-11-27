@@ -1,381 +1,96 @@
-# Alemneh's Portfolio Website
+# AlexPortfolio
 
-A modern, responsive portfolio website built with HTML5, CSS3, and Vanilla JavaScript.
+Alemneh Enawgaw's portfolio, rebuilt as a React + TypeScript frontend with an Express API, PostgreSQL, and a protected content dashboard. The implementation uses information verified from the supplied résumé and the owner's GitHub repositories. The original static site and its source assets remain in the repository root as a non-destructive migration reference.
 
-## Features
+## What is included
 
-- 🌙 Dark/Light mode toggle with persistent preference
-- 📱 Fully responsive design (mobile, tablet, desktop)
-- 💼 Professional sections: Home, About, Skills, Experience, Projects, Contact
-- 📧 Email contact form integration with Formspree
-- 🎨 Modern UI with smooth animations and transitions
-- 📸 Profile picture support with gradient overlay
-- 🔗 Social media links (GitHub, LinkedIn, Email)
-- ⚡ Fast loading and optimized performance
-- ✨ Typing animation with multiple profession texts (loops continuously)
-- 🎯 Project filtering functionality
-- 📊 Animated counters for achievements
-- 🌟 Tech stack showcase section
-- 💬 Testimonials section
-- 📝 Blog posts section
-- 🛠️ Services section
-- 🎆 Particle background animation
-- 🖱️ Custom cursor effect
-- 📍 Smooth scroll navigation with active link highlighting
+- Responsive React 19, TypeScript, Vite, Tailwind CSS, React Router, Motion, and Lucide UI.
+- Dark/light theme preference, accessible navigation, projects, education, skills, courses, verified résumé download, social profiles, and contact form.
+- Express 5 API with PostgreSQL via Prisma, migrations, input validation, sessions, CSRF checks, security headers, CORS, and rate limits.
+- Protected admin area for profile settings, projects, skills, education, experience, credentials, contact messages, résumé, and project images.
+- Résumé-backed seed content and two repository-verified projects. Both repositories are private; the portfolio labels this rather than implying public source or a public demo.
 
-## Recent Updates (May 11, 2026)
+## Requirements
 
-### HTML Improvements
-- ✅ Fixed typo: "fron-end" → "front-end"
-- ✅ Fixed duplicate title: "Senior front-end developer Developer" → "Senior Front-end Developer"
-- ✅ Completed all incomplete HTML sections
-- ✅ Added proper container structure for filter buttons
-- ✅ Added missing testimonials (3 cards instead of 2)
-- ✅ Added blog section with 3 articles
-- ✅ Added services section with 3 service cards
-- ✅ Updated GitHub stats username placeholder
-- ✅ Proper semantic HTML structure throughout
+- Node.js 20.19+ (or 22.12+) and npm.
+- PostgreSQL 14 or newer.
 
-### CSS Enhancements
-- ✅ Added `.custom-cursor` styling with hover effects
-- ✅ Added `#particles-bg` canvas styling
-- ✅ Added `.filter-btn` and `.active-filter` styles
-- ✅ Added `.counter-card` and `.counter-grid` styling
-- ✅ Added `.tech-grid` and `.tech-item` with icon styling
-- ✅ Added `.github-card` styling for stats display
-- ✅ Added `.testimonial-card` with left border accent
-- ✅ Added `.blog-card` with hover animation effects
-- ✅ Added `.service-card` with icon support
-- ✅ Added `.section-title` class styling
-- ✅ Complete responsive design for all new sections
-- ✅ Improved animations and transitions throughout
-- ✅ Added `.show` class for scroll reveal effects
+## Local development (Windows PowerShell)
 
-### JavaScript Enhancements
-- ✅ Improved typing effect with continuous loop
-  - Cycles through 4 professional titles:
-    - "I am a frontend developer"
-    - "I am a Cisco network specialist"
-    - "I am a full-stack developer"
-    - "I am a problem solver"
-  - Automatically deletes and cycles to next text
-  - Configurable typing/deleting speed
-- ✅ Added `initCounters()` function with animation
-- ✅ Added `initProjectFiltering()` for category filtering
-- ✅ Added `initCustomCursor()` for custom mouse cursor
-- ✅ Added `initParticles()` for background particle animation
-- ✅ Added `initScrollReveal()` for scroll-based animations
-- ✅ Added `initActiveNav()` for active navigation highlighting
-- ✅ Added `initThemePersistence()` for localStorage theme saving
-- ✅ Added `initCounterObserver()` using Intersection Observer API
-- ✅ Organized all functions into logical sections
-- ✅ Better error handling and null checks throughout
-- ✅ Console logging for debug support
+1. Create your backend environment file and replace every example value. Do not commit it:
 
-## Setup & Deployment
-
-### Prerequisites
-- Modern web browser (Chrome, Firefox, Safari, Edge)
-- No backend server required (fully client-side)
-
-### Quick Start
-
-1. **Clone/Download the repository**
-   ```bash
-   git clone https://github.com/Ethio-Spider/AlexPortfolio.git
-   cd AlexPortfolio
+   ```powershell
+   Copy-Item backend\.env.example backend\.env
    ```
 
-2. **Open locally**
-   - Double-click `index.html` to open in your browser
-   - Or use a local server:
-     ```bash
-     # Python 3
-     python -m http.server 8000
-     
-     # Python 2
-     python -m SimpleHTTPServer 8000
-     
-     # Node.js (if installed)
-     npx http-server
-     ```
-   - Then visit `http://localhost:8000`
+   Configure `DATABASE_URL`, a random `SESSION_SECRET` of at least 32 characters, and the initial `ADMIN_EMAIL` and unique `ADMIN_PASSWORD` (at least 12 characters). The seed command refuses to create an administrator without both credentials.
 
-### Email Configuration
+2. Install dependencies and prepare the database:
 
-The contact form uses **Formspree** for email delivery. To enable email notifications:
-
-1. **Create a Formspree account**
-   - Go to [https://formspree.io](https://formspree.io)
-   - Sign up for a free account
-
-2. **Create a new form**
-   - Create a new form in your Formspree dashboard
-   - Select your preferred email address to receive messages
-   - Copy your form ID (e.g., `f/xvgoojpp`)
-
-3. **Update the form action**
-   - Open `index.html`
-   - Find the line: `<form class="contact-form" id="contactForm" action="..."`
-   - Replace the action URL with your Formspree endpoint:
-     ```html
-     <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-     ```
-   - Replace `YOUR_FORM_ID` with your actual Formspree ID
-
-### Deployment Options
-
-#### Option 1: GitHub Pages (Recommended - Free & Easy)
-
-1. **Push to GitHub**
-   ```bash
-   git add .
-   git commit -m "Update portfolio"
-   git push origin main
+   ```powershell
+   npm install
+   npm run db:generate
+   npm run db:migrate:dev --workspace backend
+   npm run db:seed
    ```
 
-2. **Enable GitHub Pages**
-   - Go to your repository settings
-   - Scroll to "Pages" section
-   - Select `main` branch as source
-   - Your site will be live at `https://Ethio-Spider.github.io/AlexPortfolio`
+   Start PostgreSQL first and ensure the database named in `DATABASE_URL` exists.
 
-#### Option 2: Netlify (Free)
+3. Run the web app and API:
 
-1. **Connect GitHub repository**
-   - Go to [https://netlify.com](https://netlify.com)
-   - Sign up with GitHub
-   - Connect your AlexPortfolio repository
-   - Netlify will auto-deploy
-
-2. **Configure domain**
-   - Get a free subdomain or connect your own domain
-
-#### Option 3: Vercel (Free)
-
-1. **Deploy**
-   - Go to [https://vercel.com](https://vercel.com)
-   - Import your GitHub repository
-   - Click "Deploy"
-   - Your site is live instantly
-
-#### Option 4: Traditional Hosting (Paid)
-
-1. **Upload via FTP**
-   - Connect to your hosting via FTP
-   - Upload all files to `public_html` or `www` folder
-   - Access via your domain
-
-### Customization
-
-#### Personal Information
-- **Name**: Update in `script.js` line 48: `heroSpan.textContent = "Alemneh"`
-- **Professional titles**: Update the `subtitleTexts` array in `script.js` (lines 31-36)
-- **Contact details**: Edit in the "About" and "Contact" sections of `index.html`
-- **Social links**: Update GitHub and LinkedIn URLs in the footer
-- **GitHub username**: Update in the GitHub Stats section (line 359)
-
-#### Profile Picture
-- Replace `photo_2026-05-10_10-00-05.jpg` with your image
-- Ensure image dimensions are square for best results
-- Supported formats: JPG, PNG, WebP
-
-#### Skills
-- Edit skill names and percentages in the "Skills" section
-- Adjust progress bar width values (0-100%)
-- Add or remove skill categories as needed
-
-#### Projects
-- Add/remove project cards in the "Projects" section
-- Update project descriptions and links
-- Change emoji icons as needed
-- Add `data-filter` attributes for project filtering
-
-#### Achievements/Counters
-- Edit target numbers in the "Achievements" section
-- Update counter labels
-
-#### Tech Stack
-- Modify tech icons and names in the "Tech Stack" section
-- Use Font Awesome icons (fab fa-*)
-
-#### Services
-- Add or modify service cards in the "Services" section
-- Change icons (fas fa-*)
-- Update descriptions
-
-#### Testimonials
-- Add or remove testimonial cards
-- Update client names and quotes
-
-#### Blog Posts
-- Add/modify blog articles in the "Blog" section
-- Create blog post links or modal popups
-
-#### Colors (Theme)
-- Edit CSS variables in `style.css`:
-   ```css
-   :root {
-     --accent: #00d4ff;        /* Change primary color */
-     --secondary: #ff6b6b;     /* Change secondary color */
-     --bg-color: #0a0a0a;      /* Change background */
-     --text-color: #ffffff;    /* Change text color */
-     /* ... more variables ... */
-   }
+   ```powershell
+   npm run dev
    ```
 
-#### Typing Animation
-- Modify the `subtitleTexts` array in `script.js` (lines 31-36)
-- Adjust `typingSpeed` (milliseconds per character) - default: 50
-- Adjust `deletingSpeed` (milliseconds per character) - default: 30
-- Adjust `delayBeforeDelete` (milliseconds before deletion starts) - default: 2000
+   The frontend is at `http://localhost:5173`, the API at `http://localhost:3001`, and the dashboard at `http://localhost:5173/admin`.
 
-#### Particle Animation
-- Adjust particle count in `initParticles()` function
-- Modify particle colors and opacity
-- Change particle speed
+The API reads `backend/.env`; Vite proxies local `/api` and `/uploads` requests to the API. For a direct cross-origin API, set `VITE_API_URL` to the API origin and configure `FRONTEND_ORIGIN` to the exact frontend origin.
 
-### Browser Support
+## API
 
-- Chrome/Edge: ✅ Full support
-- Firefox: ✅ Full support
-- Safari: ✅ Full support
-- IE11: ⚠️ Limited support
+- `GET /api/health` — checks PostgreSQL connectivity.
+- `GET /api/portfolio` — public portfolio content.
+- `POST /api/contact` — validates and stores a contact message.
+- `GET /api/auth/csrf`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout`.
+- `/api/admin/projects`, `/skills`, `/education`, `/experience`, `/certifications` — authenticated CRUD.
+- `GET /api/admin/messages`, `DELETE /api/admin/messages/:id`.
+- `PUT /api/admin/settings`, `POST /api/admin/uploads`.
 
-### Performance
+Admin write operations require the session cookie and CSRF header. Passwords are bcrypt-hashed. Session cookies are HttpOnly, SameSite protected, and Secure in production. Uploaded files are checked by file signature as well as allowed MIME type; images and PDFs only are accepted.
 
-- Lighthouse Score: 95+
-- Page Load Time: < 2 seconds
-- Fully optimized for mobile devices
-- No external dependencies (except icons & email)
-- Minimal CSS bundle size
-- Optimized JavaScript with no frameworks
+## Checks
 
-### File Structure
-
-```
-AlexPortfolio/
-├── index.html          # Main HTML file
-├── style.css           # All styling (21KB)
-├── script.js           # JavaScript functionality (13KB)
-├── README.md           # This file
-└── .git/               # Git repository
+```powershell
+npm run typecheck
+npm test
+npm run build
+npm run db:generate
 ```
 
-### Features Explained
+`npm run db:migrate` applies committed Prisma migrations to a configured production database. `npm run db:seed` inserts the verified initial portfolio data and creates or updates the admin using the environment credentials. Do not use sample credentials in production.
 
-**Dark/Light Mode**
-- Click the sun/moon icon in the header
-- Preference is automatically saved in localStorage
-- Persists across browser sessions
+## Deployment
 
-**Typing Animation**
-- Continuously cycles through 4 professional titles
-- Smooth typing and deleting effect
-- Fully customizable speed and text
+### Frontend — Vercel
 
-**Profile Picture**
-- Displays in hero section and about section
-- Circular with gradient border
-- Responsive sizing
+The root `vercel.json` builds the frontend workspace and serves `frontend/dist`.
 
-**Smooth Scrolling**
-- Click any navigation link
-- Page smoothly scrolls to that section
-- Active link highlights as you scroll
+1. Import this repository into Vercel with the repository root as the project root.
+2. Set `VITE_API_URL` to the deployed backend origin (no trailing slash).
+3. Deploy. Verify `/admin` is served by the SPA route and that browser requests reach the API.
 
-**Form Validation**
-- Real-time validation messages
-- Email format checking
-- Minimum character requirements
-- Success/error notifications
-- Integration with Formspree
+### Backend and PostgreSQL — Render
 
-**Project Filtering**
-- Filter projects by category
-- All/Frontend/Backend options
-- Interactive button states
+`render.yaml` describes an Express service, PostgreSQL database, and persistent upload disk. Set `FRONTEND_ORIGIN`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in Render before the first deployment; leave the generated session secret in Render's environment. The API needs the exact deployed frontend origin. The deployment migration and seed steps initialize the schema and admin.
 
-**Counter Animation**
-- Automatic animation when section comes into view
-- Uses Intersection Observer API
-- Smooth number increment
+The persistent disk stores uploaded project images and résumé files. If using another host, configure a persistent volume for `UPLOADS_DIR`, run `npm run db:migrate --workspace backend` and `npm run db:seed --workspace backend`, and provide the environment variables from `backend/.env.example`.
 
-**Particle Background**
-- Subtle animated particles
-- Responsive to window resize
-- Low performance impact
+For production, prefer frontend and API hostnames under the same custom site (for example `www.example.com` and `api.example.com`) to reduce browser third-party-cookie restrictions. The API allows credentials only from `FRONTEND_ORIGIN`; HTTPS is required for production session cookies. Do not expose `DATABASE_URL`, `SESSION_SECRET`, or admin credentials to Vite or commit them.
 
-**Custom Cursor**
-- Follows mouse movement
-- Styled accent color circle
-- Desktop-only (hidden on mobile)
+## Verified content and migration notes
 
-### Troubleshooting
-
-**Typing animation not working?**
-- Check browser console (F12) for errors
-- Ensure script.js is properly loaded
-- Verify `typeEffect()` function is called
-
-**Email not sending?**
-- Check that Formspree form action is correctly set
-- Verify your Formspree account is confirmed
-- Check browser console for errors (F12)
-- Ensure form fields match Formspree configuration
-
-**Images not loading?**
-- Use relative paths for local images
-- For external images, ensure HTTPS URLs
-- Check file permissions
-- Verify image file names match exactly
-
-**Styling issues?**
-- Clear browser cache (Ctrl+Shift+Delete)
-- Check that style.css is in the same folder
-- Try different browser
-- Check for CSS conflicts in browser DevTools
-
-**Dark mode not persisting?**
-- Check if localStorage is enabled
-- Clear browser cache and try again
-- Check browser privacy settings
-
-**Particles not showing?**
-- Ensure canvas element exists in HTML
-- Check browser console for WebGL errors
-- Verify JavaScript is enabled
-- Try different browser
-
-### Future Enhancements
-
-- [ ] Backend for persistent project storage
-- [ ] Dynamic blog with CMS integration
-- [ ] Testimonials slider/carousel
-- [ ] Analytics integration (Google Analytics)
-- [ ] Multi-language support (i18n)
-- [ ] Dark mode animation transitions
-- [ ] Project detail modal popups
-- [ ] Resume PDF download tracking
-- [ ] Email notification system
-- [ ] SEO optimization
-
-### License
-
-This project is open source and available under the MIT License.
-
-### Contact
-
-- **Email**: alemnehenawgaw912@gmail.com
-- **Phone**: +251 964 700 538
-- **GitHub**: https://github.com/Ethio-Spider
-- **LinkedIn**: https://www.linkedin.com/in/alemneh-e-051152388
-- **Portfolio**: https://Ethio-Spider.github.io/AlexPortfolio
-
----
-
-**Last Updated**: May 11, 2026
-**Version**: 2.0
-**Status**: Production Ready ✅
-
-Happy coding! 🚀
+- The supplied `Alemneh_Enawgaw_FlowCV_Resume_2026-05-06.pdf` is used as the résumé download. `resume.pdf` is an incomplete 23-byte file and `pic.png` is empty; neither is used.
+- The displayed education, skills, course, certificate, location, languages, interests, and contact/profile details come from the supplied résumé and existing account links.
+- The e-learning platform and Java networking exercise were checked against repository source/README. The e-learning repository and Java networking repository are private.
+- Previous sample-looking employment, clients/awards counters, testimonials, and generic project cards were not migrated.
+- The initial site is available in the repository root; the new application lives in `frontend/` and `backend/`.
