@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { put } from '@vercel/blob';
 import { fileTypeFromBuffer } from 'file-type';
 import { Router } from 'express';
 import multer from 'multer';
@@ -146,9 +147,19 @@ adminRouter.post('/uploads', upload.single('file'), async (request, response, ne
       throw new AppError(400, 'The file content does not match an allowed file type.', 'FILE_TYPE_INVALID');
     }
     const filename = `${randomUUID()}.${detected.ext}`;
-    await mkdir(env.uploadsDirectory, { recursive: true });
-    await writeFile(path.join(env.uploadsDirectory, filename), request.file.buffer, { flag: 'wx' });
-    const publicPath = `/uploads/${filename}`;
+    let publicPath: string;
+    if (env.blobReadWriteToken) {
+      const blob = await put(filename, request.file.buffer, {
+        access: 'public',
+        contentType: detected.mime,
+        token: env.blobReadWriteToken,
+      });
+      publicPath = blob.url;
+    } else {
+      await mkdir(env.uploadsDirectory, { recursive: true });
+      await writeFile(path.join(env.uploadsDirectory, filename), request.file.buffer, { flag: 'wx' });
+      publicPath = `/uploads/${filename}`;
+    }
 
     if (kind === 'resume') {
       await prisma.portfolioSettings.update({ where: { id: 'main' }, data: { resumePath: publicPath } });

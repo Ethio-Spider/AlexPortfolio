@@ -11,13 +11,16 @@
   "overrides": {
     "@prisma/config": {
       "effect": "3.22.5"
+    },
+    "@vercel/cli-config": {
+      "zod": "4.6.7"
     }
   },
   "scripts": {
     "dev": "concurrently -k -n frontend,backend \"npm:dev --workspace frontend\" \"npm:dev --workspace backend\"",
     "build": "npm run build --workspace frontend && npm run build --workspace backend",
     "typecheck": "npm run typecheck --workspace frontend && npm run typecheck --workspace backend",
-    "test": "npm run test --workspace backend",
+    "test": "npm run test --workspace frontend && npm run test --workspace backend",
     "db:generate": "npm run db:generate --workspace backend",
     "db:migrate": "npm run db:migrate --workspace backend",
     "db:seed": "npm run db:seed --workspace backend"

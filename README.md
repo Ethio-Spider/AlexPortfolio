@@ -28,7 +28,7 @@ Alemneh Enawgaw's portfolio, rebuilt as a React + TypeScript frontend with an Ex
 2. Install dependencies and prepare the database:
 
    ```powershell
-   npm install
+   npm ci
    npm run db:generate
    npm run db:migrate:dev --workspace backend
    npm run db:seed
@@ -67,25 +67,31 @@ npm run build
 npm run db:generate
 ```
 
-`npm run db:migrate` applies committed Prisma migrations to a configured production database. `npm run db:seed` inserts the verified initial portfolio data and creates or updates the admin using the environment credentials. Do not use sample credentials in production.
+`npm test` runs the frontend API-client tests and backend API tests. The backend build generates the Prisma client before compiling, so a clean install can build without a previously generated client.
+
+`npm run db:migrate` applies committed Prisma migrations to a configured database. `npm run db:seed` creates the initial portfolio content and administrator only when they are missing; it does not overwrite dashboard-managed content or reset an existing password. Do not use sample credentials in production.
 
 ## Deployment
 
-### Frontend — Vercel
+### Free-tier deployment
 
-The root `vercel.json` builds the frontend workspace and serves `frontend/dist`.
+The deployment configuration avoids paid Render resources. The API uses a Render Free web service, PostgreSQL uses Neon Free, uploads use Vercel Blob on Hobby, and the frontend uses Vercel Hobby.
 
-1. Import this repository into Vercel with the repository root as the project root.
-2. Set `VITE_API_URL` to the deployed backend origin (no trailing slash).
-3. Deploy. Verify `/admin` is served by the SPA route and that browser requests reach the API.
+- **Vercel Hobby:** free for personal, non-commercial use. Its included usage is capped; Hobby usage over limits is paused rather than billed. Vercel Blob includes 1 GB/month of storage, 10,000 simple operations, and 2,000 advanced operations; Hobby users are not charged for overages, but Blob access is paused after limits are reached. See [Hobby pricing](https://vercel.com/docs/plans/hobby), [Blob pricing](https://vercel.com/docs/vercel-blob/usage-and-pricing), and [Vercel terms](https://vercel.com/legal/terms).
+- **Render Free web service:** $0, but it spins down after 15 minutes idle, has 750 instance-hours per workspace each month, and has an ephemeral filesystem. Do not add a disk or Render database. Render can charge for certain overages if a payment method is attached; to guarantee no charges, do not add one (if one is already attached, remove it before deploying). Without a payment method, Render suspends services/builds when applicable free limits are reached. See [Render's free-service limits](https://render.com/docs/free).
+- **Neon Free PostgreSQL:** $0 with no credit card required; includes 1 GB database storage, 100 compute-hours, and 5 GB public network transfer per project each month. At the free quotas, compute is suspended or writes stop rather than being billed. See [Neon's Free-plan limits](https://neon.com/faqs/free-plan-limits-and-quotas).
 
-### Backend and PostgreSQL — Render
+Create only these free resources and keep their plans unchanged:
 
-`render.yaml` describes an Express service, PostgreSQL database, and persistent upload disk. Set `FRONTEND_ORIGIN`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in Render before the first deployment; leave the generated session secret in Render's environment. The API needs the exact deployed frontend origin. The deployment migration and seed steps initialize the schema and admin.
+1. Create a Neon Free project and copy its pooled PostgreSQL connection string directly into Render's `DATABASE_URL` secret field. Do not paste it into source control or chat.
+2. In the Vercel Hobby project, create a Blob store and copy its read/write token directly into Render's `BLOB_READ_WRITE_TOKEN` secret field. Production requires this token because Render's filesystem is temporary.
+3. Import the repository into Vercel with the repository root as the project root and the Hobby plan. Set `VITE_API_URL` to the Render API origin (no trailing slash), then deploy. The configured Vercel build produces `frontend/dist` and `/admin` is rewritten to the SPA entry point.
+4. Create the Render service from `render.yaml` and explicitly select the **Free** plan. Enter `DATABASE_URL`, `BLOB_READ_WRITE_TOKEN`, the exact Vercel production origin as `FRONTEND_ORIGIN`, and unique `ADMIN_EMAIL` / `ADMIN_PASSWORD` values in Render's dashboard. Keep its generated session secret. Render runs migrations and the idempotent seed at startup.
+5. After deployment, verify `GET /api/health`, public portfolio content, admin sign-in and CRUD, contact submission, and file uploads. Render's Free service may take about a minute to wake after inactivity.
 
-The persistent disk stores uploaded project images and résumé files. If using another host, configure a persistent volume for `UPLOADS_DIR`, run `npm run db:migrate --workspace backend` and `npm run db:seed --workspace backend`, and provide the environment variables from `backend/.env.example`.
+The Render blueprint contains only a Free web service: it creates no database, paid service, or disk. Do not enable billing, attach a payment method, or upgrade a plan. The Free database and file storage are separate Neon and Vercel resources; uploaded images and résumé files are stored as public Vercel Blob URLs. Local development continues to use `UPLOADS_DIR`.
 
-For production, prefer frontend and API hostnames under the same custom site (for example `www.example.com` and `api.example.com`) to reduce browser third-party-cookie restrictions. The API allows credentials only from `FRONTEND_ORIGIN`; HTTPS is required for production session cookies. Do not expose `DATABASE_URL`, `SESSION_SECRET`, or admin credentials to Vite or commit them.
+The API allows credentials only from `FRONTEND_ORIGIN`; HTTPS is required for production session cookies. Keep `DATABASE_URL`, `SESSION_SECRET`, `BLOB_READ_WRITE_TOKEN`, and admin credentials out of Vite and Git.
 
 ## Verified content and migration notes
 

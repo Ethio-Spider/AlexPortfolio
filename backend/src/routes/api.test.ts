@@ -8,8 +8,9 @@ const mocks = vi.hoisted(() => {
   process.env.FRONTEND_ORIGIN = 'http://localhost:5173';
   process.env.DATABASE_URL = 'postgresql://test:test@127.0.0.1:5432/test';
   process.env.SESSION_SECRET = 'test-session-secret-at-least-thirty-two-characters';
-  process.env.UPLOADS_DIR = 'uploads';
+  process.env.BLOB_READ_WRITE_TOKEN = 'test-blob-read-write-token';
   return {
+    put: vi.fn(),
     prisma: {
       $queryRaw: vi.fn(),
       portfolioSettings: { findUnique: vi.fn(), update: vi.fn() },
@@ -25,6 +26,7 @@ const mocks = vi.hoisted(() => {
 });
 
 vi.mock('../database/prisma.js', () => ({ prisma: mocks.prisma }));
+vi.mock('@vercel/blob', () => ({ put: mocks.put }));
 
 import { app, closeAppResources } from '../app.js';
 
@@ -48,6 +50,8 @@ describe('portfolio API', () => {
     mocks.prisma.experience.findMany.mockResolvedValue([]);
     mocks.prisma.certification.findMany.mockResolvedValue([]);
     mocks.prisma.contactMessage.create.mockResolvedValue({ id: 'message-1' });
+    mocks.prisma.portfolioSettings.update.mockResolvedValue({ id: 'main' });
+    mocks.put.mockResolvedValue({ url: 'https://public.blob.vercel-storage.com/resume-test.pdf' });
     mocks.prisma.adminUser.findUnique.mockResolvedValue({
       id: 'admin-1',
       email: 'owner@example.com',
@@ -160,5 +164,34 @@ describe('portfolio API', () => {
     expect(created.status).toBe(201);
     const createdBody = await created.json() as { data: { id: string } };
     expect(createdBody.data.id).toBe('project-1');
+
+    const formData = new FormData();
+    formData.append('kind', 'resume');
+    formData.append('file', new Blob([Buffer.from('%PDF-1.7\n')], { type: 'application/pdf' }), 'resume.pdf');
+    const uploaded = await fetch(`${baseUrl}/api/admin/uploads`, {
+      method: 'POST',
+      headers: {
+        Cookie: adminCookie,
+        Origin: 'http://localhost:5173',
+        'X-CSRF-Token': refreshedBody.data.token,
+      },
+      body: formData,
+    });
+    expect(uploaded.status).toBe(201);
+    const uploadBody = await uploaded.json() as { data: { path: string } };
+    expect(uploadBody.data.path).toBe('https://public.blob.vercel-storage.com/resume-test.pdf');
+    expect(mocks.put).toHaveBeenCalledWith(
+      expect.stringMatching(/^[a-f0-9-]+\.pdf$/),
+      expect.any(Buffer),
+      {
+        access: 'public',
+        contentType: 'application/pdf',
+        token: 'test-blob-read-write-token',
+      },
+    );
+    expect(mocks.prisma.portfolioSettings.update).toHaveBeenCalledWith({
+      where: { id: 'main' },
+      data: { resumePath: uploadBody.data.path },
+    });
   });
 });

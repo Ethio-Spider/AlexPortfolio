@@ -65,23 +65,23 @@ async function seed() {
   const passwordHash = await bcrypt.hash(env.adminPassword, 12);
   await prisma.adminUser.upsert({
     where: { email: env.adminEmail },
-    update: { passwordHash },
+    update: {},
     create: { email: env.adminEmail, passwordHash },
   });
 
   const data = JSON.parse(await readFile(fileURLToPath(new URL('./seed-data.json', import.meta.url)), 'utf8')) as SeedData;
-  await prisma.portfolioSettings.upsert({ where: { id: 'main' }, update: data.settings, create: data.settings });
+  await prisma.portfolioSettings.upsert({ where: { id: 'main' }, update: {}, create: data.settings });
   for (const project of data.projects) {
-    await prisma.project.upsert({ where: { id: project.id }, update: project, create: project });
+    await prisma.project.upsert({ where: { id: project.id }, update: {}, create: project });
   }
   for (const skill of data.skills) {
-    await prisma.skill.upsert({ where: { id: skill.id }, update: skill, create: skill });
+    await prisma.skill.upsert({ where: { id: skill.id }, update: {}, create: skill });
   }
   for (const education of data.education) {
-    await prisma.education.upsert({ where: { id: education.id }, update: education, create: education });
+    await prisma.education.upsert({ where: { id: education.id }, update: {}, create: education });
   }
   for (const certification of data.certifications) {
-    await prisma.certification.upsert({ where: { id: certification.id }, update: certification, create: certification });
+    await prisma.certification.upsert({ where: { id: certification.id }, update: {}, create: certification });
   }
   console.info('Seeded portfolio content and administrator account.');
 }
